@@ -1,75 +1,112 @@
-<div class="container py-5">
-    <div class="row">
-        <!-- Profile Card -->
-        <div class="col-md-4 mb-4">
-            <div class="card bg-dark border-secondary">
-                <div class="card-header bg-dark-rgb text-light">
-                    <h3 class="card-title mb-0">Profile</h3>
+<div class="container py-4 fade-in">
+
+    <!-- Header -->
+    <div class="mb-4">
+        <div class="section-header"><i class="bi bi-person-badge me-1"></i> Agent File</div>
+        <h1 class="h3 mb-0 fw-bold">Profile</h1>
+    </div>
+
+    <div class="row g-4">
+        <!-- ── Profile Card ─────────────────────────────────── -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="bi bi-person-circle me-2"></i>Agent Details</h6>
                 </div>
-                <div class="card-body">
-                    <div class="text-center mb-4">
-                        <div class="avatar-circle mb-3">
-                            <span class="initials"><%= user.username.charAt(0).toUpperCase() %></span>
-                        </div>
-                        <h4 class="text-light mb-1"><%= user.username %></h4>
-                        <p class="text-muted mb-0">Member since <%= new Date(user.createdAt).toLocaleDateString() %></p>
+                <div class="card-body text-center">
+                    <!-- Avatar with ring -->
+                    <div class="avatar-circle mb-3 mx-auto" style="width:90px;height:90px;">
+                        <span class="initials"><%= user.username.charAt(0).toUpperCase() %></span>
                     </div>
-                    
-                    <div class="stats-container">
+
+                    <h4 class="fw-bold mb-1" style="color:var(--text-primary)"><%= user.username %></h4>
+
+                    <!-- User info badges -->
+                    <div class="d-flex flex-wrap gap-2 justify-content-center mb-3">
+                        <span class="info-badge"><i class="bi bi-envelope me-1"></i><%= user.email %></span>
+                        <% if (user.roll) { %>
+                            <span class="info-badge"><i class="bi bi-card-text me-1"></i><%= user.roll %></span>
+                        <% } %>
+                    </div>
+
+                    <p style="font-size:0.75rem;color:var(--text-muted);">
+                        <i class="bi bi-calendar-check me-1"></i>
+                        Member since <%= new Date(user.createdAt).toLocaleDateString('en-IN',{year:'numeric',month:'long',day:'numeric'}) %>
+                    </p>
+
+                    <!-- Stats -->
+                    <div class="stats-container mt-3">
                         <div class="stat-item">
-                            <div class="stat-value text-primary"><%= user.points || 0 %></div>
-                            <div class="stat-label text-light">Points</div>
+                            <div class="stat-value text-neon-cyan"><%= user.points || 0 %></div>
+                            <div class="stat-label">Points</div>
                         </div>
                         <div class="stat-item">
-                            <div class="stat-value text-success"><%= user.solvedChallenges ? user.solvedChallenges.length : 0 %></div>
-                            <div class="stat-label text-light">Solved</div>
+                            <div class="stat-value text-neon-green"><%= user.solvedChallenges ? user.solvedChallenges.length : 0 %></div>
+                            <div class="stat-label">Solved</div>
                         </div>
                         <div class="stat-item">
-                            <div class="stat-value text-info"><%= user.rank || 'N/A' %></div>
-                            <div class="stat-label text-light">Rank</div>
+                            <div class="stat-value" style="color:var(--neon-purple)"><%= user.rank || '—' %></div>
+                            <div class="stat-label">Rank</div>
                         </div>
                     </div>
 
-                    <div class="mt-4">
-                        <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#editProfileModal">
-                            <i class="bi bi-pencil me-1"></i>
-                            Edit Profile
-                        </button>
-                    </div>
+                    <!-- Edit button -->
+                    <button class="btn btn-primary w-100 mt-4" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                        <i class="bi bi-pencil me-2"></i>Edit Profile
+                    </button>
                 </div>
             </div>
         </div>
 
-        <!-- Solved Challenges -->
-        <div class="col-md-8">
-            <div class="card bg-dark border-secondary">
-                <div class="card-header bg-dark-rgb text-light">
-                    <h3 class="card-title mb-0">Solved Challenges</h3>
+        <!-- ── Solved Challenges ─────────────────────────────── -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header d-flex align-items-center justify-content-between">
+                    <h6 class="mb-0"><i class="bi bi-check2-circle me-2" style="color:var(--neon-green)"></i>Solved Challenges</h6>
+                    <span class="badge bg-success" style="font-family:'JetBrains Mono',monospace;">
+                        <%= user.solvedChallenges ? user.solvedChallenges.length : 0 %>
+                    </span>
                 </div>
-                <div class="card-body">
+                <div class="card-body p-0">
                     <% if (user.solvedChallenges && user.solvedChallenges.length > 0) { %>
                         <div class="table-responsive">
-                            <table class="table table-dark table-hover">
+                            <table class="table table-dark table-hover mb-0">
                                 <thead>
                                     <tr>
                                         <th>Challenge</th>
-                                        <th>Category</th>
-                                        <th>Points</th>
-                                        <th>Solved At</th>
-                                        <th>Actions</th>
+                                        <th class="text-center">Category</th>
+                                        <th class="text-center">Points</th>
+                                        <th class="text-center d-none d-md-table-cell">Solved At</th>
+                                        <th class="text-center">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <% user.solvedChallenges.forEach(challenge => { %>
-                                        <tr>
-                                            <td><%= challenge.name %></td>
-                                            <td><span class="badge bg-secondary"><%= challenge.category %></span></td>
-                                            <td><%= challenge.points %></td>
-                                            <td><%= new Date(challenge.solvedAt).toLocaleString() %></td>
+                                        <tr class="profile-row">
                                             <td>
-                                                <button class="btn btn-info btn-sm" onclick="viewChallengeDetails('<%= challenge._id %>')">
-                                                    <i class="bi bi-eye me-1"></i>
-                                                    View Details
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <i class="bi bi-check-circle-fill" style="color:var(--neon-green);font-size:0.85rem;flex-shrink:0;"></i>
+                                                    <span class="fw-600" style="color:var(--text-primary)"><%= challenge.name %></span>
+                                                </div>
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="cat-badge cat-badge-<%= challenge.category ? challenge.category.toLowerCase().replace(/\s+/g,'-') : 'misc' %>">
+                                                    <%= challenge.category %>
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                <span style="font-family:'JetBrains Mono',monospace;color:var(--neon-cyan);font-weight:700;font-size:0.875rem;">
+                                                    +<%= challenge.points %>
+                                                </span>
+                                            </td>
+                                            <td class="text-center d-none d-md-table-cell">
+                                                <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--text-muted);">
+                                                    <%= new Date(challenge.solvedAt).toLocaleDateString('en-IN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}) %>
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                <button class="btn btn-sm view-btn" onclick="viewChallengeDetails('<%= challenge._id %>')">
+                                                    <i class="bi bi-eye me-1"></i>View
                                                 </button>
                                             </td>
                                         </tr>
@@ -78,7 +115,14 @@
                             </table>
                         </div>
                     <% } else { %>
-                        <p class="text-muted text-center my-4">No challenges solved yet. Start solving challenges to see them here!</p>
+                        <div class="text-center py-5" style="color:var(--text-muted);">
+                            <i class="bi bi-shield-lock" style="font-size:2.5rem;display:block;margin-bottom:0.75rem;opacity:0.4;"></i>
+                            <p class="mb-1 fw-bold" style="color:var(--text-secondary)">No challenges solved yet</p>
+                            <p class="mb-3" style="font-size:0.82rem;">Start hacking to see your progress here!</p>
+                            <a href="/challenges" class="btn btn-primary btn-sm">
+                                <i class="bi bi-shield-lock me-2"></i>View Challenges
+                            </a>
+                        </div>
                     <% } %>
                 </div>
             </div>
@@ -88,27 +132,27 @@
 
 <!-- Edit Profile Modal -->
 <div class="modal fade" id="editProfileModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content bg-dark text-light">
-            <div class="modal-header border-secondary">
-                <h5 class="modal-title">Edit Profile</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-pencil-square me-2"></i>Edit Profile</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <form id="editProfileForm" action="/profile/edit" method="POST">
                     <div class="mb-3">
                         <label for="username" class="form-label">Username</label>
-                        <input type="text" class="form-control bg-dark text-light border-secondary" id="username" name="username" value="<%= user.username %>" required>
+                        <input type="text" class="form-control" id="username" name="username" value="<%= user.username %>" required>
                     </div>
                     <div class="mb-3">
                         <label for="email" class="form-label">Email</label>
-                        <input type="email" class="form-control bg-dark text-light border-secondary" id="email" name="email" value="<%= user.email %>" required>
+                        <input type="email" class="form-control" id="email" name="email" value="<%= user.email %>" required>
                     </div>
-                    <div class="mb-3">
+                    <div class="mb-4">
                         <label for="roll" class="form-label">Roll Number</label>
-                        <input type="text" class="form-control bg-dark text-light border-secondary" id="roll" name="roll" value="<%= user.roll %>" required>
+                        <input type="text" class="form-control" id="roll" name="roll" value="<%= user.roll %>" required>
                     </div>
-                    <div class="text-end">
+                    <div class="d-flex gap-2 justify-content-end">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                         <button type="submit" class="btn btn-primary">Save Changes</button>
                     </div>
@@ -120,15 +164,17 @@
 
 <!-- Challenge Details Modal -->
 <div class="modal fade" id="challengeDetailsModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content bg-dark text-light">
-            <div class="modal-header border-secondary">
-                <h5 class="modal-title">Challenge Details</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-shield-check me-2"></i>Challenge Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <div id="challengeDetailsContent">
-                    <!-- Content will be loaded dynamically -->
+                    <div class="text-center py-4">
+                        <div class="spinner-border" style="color:var(--neon-cyan)" role="status"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -137,169 +183,102 @@
 
 <script>
 function viewChallengeDetails(challengeId) {
+    new bootstrap.Modal(document.getElementById('challengeDetailsModal')).show();
     fetch(`/challenges/${challengeId}/details`)
         .then(response => {
-            if (!response.ok) {
-                throw new Error('Failed to load challenge details');
-            }
+            if (!response.ok) throw new Error('Failed to load challenge details');
             return response.json();
         })
         .then(data => {
-            console.log('Challenge data:', data); // Debug log
             const content = document.getElementById('challengeDetailsContent');
-            if (!data) {
-                throw new Error('No data received from server');
-            }
             content.innerHTML = `
-                <h4 class="mb-3">${data.name || 'Unknown Challenge'}</h4>
-                <div class="mb-3">
+                <h5 class="mb-3" style="color:var(--neon-cyan);font-family:'JetBrains Mono',monospace">${data.name || 'Unknown'}</h5>
+                <div class="d-flex flex-wrap gap-2 mb-4">
                     <span class="badge bg-secondary">${data.category || 'Uncategorized'}</span>
-                    <span class="badge bg-primary ms-2">${data.points || 0} points</span>
-                    ${data.isSolved ? `
-                        <span class="badge bg-success ms-2">Solved at: ${new Date(data.solvedAt).toLocaleString()}</span>
-                    ` : ''}
+                    <span class="badge bg-primary" style="font-family:'JetBrains Mono',monospace">${data.points || 0} pts</span>
+                    ${data.isSolved ? `<span class="badge bg-success"><i class="bi bi-check-lg me-1"></i>Solved</span>` : ''}
                 </div>
-                <div class="mb-3">
-                    <h5>Description</h5>
-                    <p>${data.description || 'No description available'}</p>
+                <div class="mb-4">
+                    <div class="section-header mb-2">Description</div>
+                    <p style="color:var(--text-secondary);line-height:1.7">${data.description || 'No description available'}</p>
                 </div>
                 ${data.files && data.files.length > 0 ? `
-                    <div class="mb-3">
-                        <h5>Files</h5>
-                        <ul class="list-group list-group-flush">
+                    <div class="mb-4">
+                        <div class="section-header mb-2">Files</div>
+                        <div class="d-flex flex-wrap gap-2">
                             ${data.files.map(file => `
-                                <li class="list-group-item bg-dark text-light border-secondary">
-                                    <a href="/challenges/${challengeId}/files/${file.filename}" class="text-info" target="_blank">
-                                        <i class="bi bi-file-earmark me-1"></i>
-                                        ${file.filename}
-                                    </a>
-                                </li>
+                                <a href="/challenges/${challengeId}/files/${file.filename}" class="btn btn-outline-primary btn-sm" target="_blank">
+                                    <i class="bi bi-file-earmark me-1"></i>${file.filename}
+                                </a>
                             `).join('')}
-                        </ul>
-                    </div>
-                ` : ''}
-                ${data.isSolved && data.hints && data.hints.length > 0 ? `
-                    <div class="mb-3">
-                        <h5>Hints</h5>
-                        <ul class="list-group list-group-flush">
-                            ${data.hints.map(hint => `
-                                <li class="list-group-item bg-dark text-light border-secondary">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span>${hint.text}</span>
-                                        <span class="badge bg-warning">${hint.cost} points</span>
-                                    </div>
-                                </li>
-                            `).join('')}
-                        </ul>
+                        </div>
                     </div>
                 ` : ''}
             `;
-            new bootstrap.Modal(document.getElementById('challengeDetailsModal')).show();
         })
         .catch(error => {
-            console.error('Error:', error);
-            alert(error.message || 'Failed to load challenge details. Please try again.');
+            document.getElementById('challengeDetailsContent').innerHTML =
+                `<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-2"></i>${error.message}</div>`;
         });
 }
 </script>
 
 <style>
-.avatar-circle {
-    width: 100px;
-    height: 100px;
-    background: linear-gradient(45deg, #0d6efd, #0dcaf0);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto;
+/* Info badges */
+.info-badge {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 0.2rem 0.6rem;
+    word-break: break-all;
 }
 
-.initials {
-    font-size: 2.5rem;
-    color: white;
-    font-weight: bold;
+/* Profile table rows */
+.profile-row {
+    border-left: 3px solid transparent !important;
+    transition: border-left-color 0.2s;
 }
 
-.stats-container {
-    display: flex;
-    justify-content: space-around;
-    margin-top: 2rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+.profile-row:hover { border-left-color: var(--neon-green) !important; }
+
+/* Category badges */
+.cat-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.25em 0.6em;
+    border-radius: 5px;
+    text-transform: uppercase;
 }
 
-.stat-item {
-    text-align: center;
+.cat-badge-web          { background: rgba(0,212,255,0.12);  color: var(--neon-cyan); }
+.cat-badge-crypto       { background: rgba(191,90,242,0.12); color: var(--neon-purple); }
+.cat-badge-pwn          { background: rgba(255,59,48,0.12);  color: var(--neon-red); }
+.cat-badge-binary       { background: rgba(255,59,48,0.12);  color: var(--neon-red); }
+.cat-badge-forensics    { background: rgba(255,214,10,0.12); color: var(--neon-yellow); }
+.cat-badge-misc         { background: rgba(255,149,0,0.12);  color: var(--neon-orange); }
+.cat-badge-reversing    { background: rgba(0,255,136,0.12);  color: var(--neon-green); }
+.cat-badge-osint        { background: rgba(48,209,88,0.12);  color: #30d158; }
+.cat-badge-network      { background: rgba(100,210,255,0.12);color: #64d2ff; }
+.cat-badge-steganography { background: rgba(191,90,242,0.12);color: var(--neon-purple); }
+
+/* View button */
+.view-btn {
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    color: var(--neon-cyan);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    transition: all 0.2s;
 }
 
-.stat-value {
-    font-size: 1.5rem;
-    font-weight: bold;
-    margin-bottom: 0.25rem;
+.view-btn:hover {
+    background: rgba(0,212,255,0.18);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 12px rgba(0,212,255,0.25);
+    color: var(--neon-cyan);
 }
-
-.stat-label {
-    font-size: 0.875rem;
-    opacity: 0.8;
-}
-
-.table {
-    color: #fff !important;
-}
-
-.table-dark {
-    background-color: #1a1a1a !important;
-}
-
-.table-dark td, .table-dark th {
-    border-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-.badge {
-    font-weight: 500;
-    padding: 0.5em 0.75em;
-}
-
-.card {
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.card-header {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.table-hover tbody tr:hover {
-    background-color: rgba(255, 255, 255, 0.05) !important;
-}
-
-.modal-content {
-    background-color: #1a1a1a !important;
-    color: #fff !important;
-}
-
-.modal-header {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-}
-
-.modal-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-}
-
-.form-control:focus {
-    background-color: #2a2a2a !important;
-    color: #fff !important;
-    border-color: #0d6efd !important;
-    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
-}
-
-.btn-close-white {
-    filter: invert(1) grayscale(100%) brightness(200%) !important;
-}
-
-.list-group-item {
-    background-color: #2a2a2a !important;
-    border-color: rgba(255, 255, 255, 0.1) !important;
-    color: #fff !important;
-}
-</style> 
+</style>

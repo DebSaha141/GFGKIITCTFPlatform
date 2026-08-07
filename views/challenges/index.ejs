@@ -1,158 +1,209 @@
-<div class="container">
-    <h1 class="mb-4">Challenges</h1>
+<div class="container py-4 fade-in">
+
+    <!-- Header -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <div class="section-header"><i class="bi bi-shield-lock me-1"></i> Challenges</div>
+            <h1 class="h3 mb-0 fw-bold">Challenge Arena</h1>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span class="challenge-counter">
+                <i class="bi bi-check2-circle me-1" style="color:var(--neon-green)"></i>
+                <%= user.solvedChallenges ? user.solvedChallenges.length : 0 %> solved
+            </span>
+        </div>
+    </div>
 
     <% if (ctfStatus !== 'running') { %>
-        <div class="alert alert-warning">
-            CTF is not currently running. Challenges will be available when the CTF starts.
+        <div class="ctf-offline-banner">
+            <div class="ctf-offline-icon"><i class="bi bi-hourglass-split"></i></div>
+            <div>
+                <div class="fw-bold mb-1">CTF Not Active</div>
+                <div style="font-size:0.83rem;color:var(--text-muted)">Challenges will be available when the CTF starts. Stay tuned!</div>
+            </div>
         </div>
     <% } else { %>
+
         <% categories.forEach(category => { %>
             <% if (groupedChallenges[category].length > 0) { %>
-                <div class="card mb-4">
-                    <div class="card-header bg-dark">
-                        <h3 class="mb-0 text-light"><%= category %></h3>
+                <div class="mb-5">
+                    <!-- Category header -->
+                    <% const catLower = category.toLowerCase();
+                       const catIcons = {
+                           'web': 'bi-globe2', 'crypto': 'bi-key-fill', 'pwn': 'bi-bug-fill',
+                           'forensics': 'bi-search', 'misc': 'bi-puzzle-fill', 'reversing': 'bi-arrow-repeat',
+                           'osint': 'bi-binoculars-fill', 'network': 'bi-router-fill',
+                           'binary': 'bi-terminal-fill', 'steganography': 'bi-image-fill'
+                       };
+                       const catIcon = catIcons[catLower] || 'bi-shield-fill';
+                    %>
+                    <div class="cat-header mb-3">
+                        <i class="bi <%= catIcon %> cat-icon"></i>
+                        <span class="cat-name"><%= category %></span>
+                        <span class="cat-count"><%= groupedChallenges[category].length %> challenges</span>
                     </div>
-                    <div class="card-body">
-                        <div class="row g-4">
-                            <% groupedChallenges[category].forEach(challenge => { %>
-                                <div class="col-md-4">
-                                    <div class="card challenge-card h-100 <%= user.solvedChallenges && user.solvedChallenges.includes(challenge._id) ? 'solved' : '' %>">
-                                        <div class="card-body">
-                                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                                <h5 class="card-title mb-0">
-                                                    <%= challenge.name %>
-                                                    <% if (user && user.solvedChallenges && user.solvedChallenges.includes(challenge._id)) { %>
-                                                        <i class="bi bi-check-circle-fill text-success ms-2"></i>
-                                                    <% } %>                                                    
-                                                </h5>
-                                                <span class="badge bg-primary"><%= challenge.points %> pts</span>
-                                            </div>
-                                            <div class="progress mb-2" style="height: 5px;">
-                                                <div class="progress-bar" role="progressbar" 
-                                                                style="width: <%= (challenge.solvedBy.length / totalUsers * 100).toFixed(2) %>%">
-                                                </div>
 
+                    <div class="row g-3">
+                        <% groupedChallenges[category].forEach(challenge => {
+                            const solved = user.solvedChallenges && user.solvedChallenges.includes(challenge._id);
+                            const solveRate = totalUsers > 0 ? (challenge.solvedBy.length / totalUsers * 100).toFixed(1) : 0;
+                        %>
+                            <div class="col-xl-3 col-lg-4 col-md-6">
+                                <div class="card challenge-card h-100 <%= solved ? 'solved' : '' %> cat-border-<%= catLower.replace(/\s+/g,'-') %>"
+                                     onclick="showChallengeDetails('<%= challenge._id %>')"
+                                     data-bs-toggle="modal"
+                                     data-bs-target="#challengeModal"
+                                     role="button"
+                                     tabindex="0">
+                                    <div class="card-body d-flex flex-column">
+                                        <!-- Title row -->
+                                        <div class="d-flex align-items-start justify-content-between mb-2">
+                                            <h6 class="challenge-name mb-0 me-2">
+                                                <%= challenge.name %>
+                                            </h6>
+                                            <div class="d-flex flex-column align-items-end gap-1">
+                                                <span class="badge bg-primary pts-badge"><%= challenge.points %> pts</span>
+                                                <% if (solved) { %>
+                                                    <span class="badge bg-success" style="font-size:0.62rem;"><i class="bi bi-check-lg me-1"></i>Solved</span>
+                                                <% } %>
                                             </div>
-                                            <small class="text-muted d-block mb-3">
-                                                <%= challenge.solvedBy.length %> solves
-                                            </small>
-                                            <button class="btn btn-primary w-100" 
-                                                    onclick="showChallengeDetails('<%= challenge._id %>')"
-                                                    data-bs-toggle="modal" 
-                                                    data-bs-target="#challengeModal">
-                                                View Challenge
-                                            </button>
+                                        </div>
+
+                                        <!-- Solve rate -->
+                                        <div class="mt-auto pt-2">
+                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                <span style="font-size:0.7rem;color:var(--text-muted);">
+                                                    <i class="bi bi-people me-1"></i><%= challenge.solvedBy.length %> solves
+                                                </span>
+                                                <span style="font-size:0.7rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;"><%= solveRate %>%</span>
+                                            </div>
+                                            <div class="progress" style="height:4px;">
+                                                <div class="progress-bar" style="width:<%= solveRate %>%"></div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            <% }); %>
-                        </div>
+                            </div>
+                        <% }); %>
                     </div>
                 </div>
             <% } %>
         <% }); %>
+
     <% } %>
 </div>
 
 <!-- Challenge Modal -->
 <div class="modal fade" id="challengeModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="challengeTitle"></h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body" id="challengeContent">
-                <!-- Content will be loaded dynamically -->
+                <div class="text-center py-4">
+                    <div class="spinner-border" style="color:var(--neon-cyan)" role="status"></div>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Toast Messages -->
-<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+<!-- Toasts -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:1100">
     <div id="successToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
-        <div class="toast-header bg-success text-white">
-            <strong class="me-auto">Success</strong>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+        <div class="toast-header">
+            <i class="bi bi-check-circle-fill me-2" style="color:var(--neon-green)"></i>
+            <strong class="me-auto" style="color:var(--text-primary)">Success</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
-        <div class="toast-body" id="toastMessage"></div>
+        <div class="toast-body" id="successToastMsg"></div>
     </div>
-
     <div id="errorToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
-        <div class="toast-header bg-danger text-white">
-            <strong class="me-auto">Error</strong>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+        <div class="toast-header">
+            <i class="bi bi-exclamation-triangle-fill me-2" style="color:var(--neon-red)"></i>
+            <strong class="me-auto" style="color:var(--text-primary)">Error</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
-        <div class="toast-body" id="toastMessage"></div>
+        <div class="toast-body" id="errorToastMsg"></div>
     </div>
 </div>
 
 <script>
 function showChallengeDetails(challengeId) {
+    document.getElementById('challengeContent').innerHTML =
+        '<div class="text-center py-4"><div class="spinner-border" style="color:var(--neon-cyan)" role="status"></div></div>';
+
     fetch(`/challenges/${challengeId}/details`)
         .then(response => response.json())
         .then(data => {
-            document.getElementById('challengeTitle').textContent = data.name;
+            document.getElementById('challengeTitle').innerHTML =
+                `<span style="color:var(--neon-cyan);font-family:'JetBrains Mono',monospace">${data.name}</span>`;
             document.getElementById('challengeContent').innerHTML = `
-                <div class="mb-4">
-                    <h6>Category</h6>
-                    <p class="text-muted">${data.category}</p>
+                <div class="mb-3 d-flex flex-wrap gap-2">
+                    <span class="badge bg-secondary">${data.category}</span>
+                    <span class="badge bg-primary">${data.points} pts</span>
+                    <span class="badge" style="background:rgba(255,255,255,0.08);color:var(--text-secondary);">
+                        <i class="bi bi-people me-1"></i>${data.solvedBy ? data.solvedBy.length : 0} solves
+                    </span>
+                    ${data.isSolved ? '<span class="badge bg-success"><i class="bi bi-check-lg me-1"></i>Solved</span>' : ''}
                 </div>
                 <div class="mb-4">
-                    <h6>Description</h6>
-                    <p class="text-muted">${data.description}</p>
+                    <div class="section-header mb-2">Description</div>
+                    <p style="color:var(--text-secondary);line-height:1.7">${data.description}</p>
                 </div>
                 ${data.files && data.files.length > 0 ? `
                     <div class="mb-4">
-                        <h6>Files</h6>
-                        <ul class="list-unstyled">
+                        <div class="section-header mb-2">Files</div>
+                        <div class="d-flex flex-wrap gap-2">
                             ${data.files.map(file => `
-                                <li class="mb-2">
-                                    ${file.link ? 
-                                        `<a href="${file.link}" target="_blank" class="btn btn-outline-primary btn-sm">
-                                            <i class="bi bi-link-45deg me-1"></i>${file.filename}
-                                        </a>` :
-                                        `<a href="/challenges/${challengeId}/files/${file.filename}" class="btn btn-outline-primary btn-sm">
-                                            <i class="bi bi-download me-1"></i>${file.filename}
-                                        </a>`
-                                    }
-                                </li>
+                                ${file.link ?
+                                    `<a href="${file.link}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-link-45deg me-1"></i>${file.filename}
+                                    </a>` :
+                                    `<a href="/challenges/${challengeId}/files/${file.filename}" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-download me-1"></i>${file.filename}
+                                    </a>`
+                                }
                             `).join('')}
-                        </ul>
+                        </div>
                     </div>
                 ` : ''}
                 ${data.hints && data.hints.length > 0 ? `
                     <div class="mb-4">
-                        <h6>Hints</h6>
-                        <div class="list-group">
+                        <div class="section-header mb-2">Hints</div>
+                        <div class="d-flex flex-column gap-2">
                             ${data.hints.map((hint, index) => `
-                                <div class="list-group-item bg-dark text-light border-secondary">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <span>Hint ${index + 1}</span>
-                                        ${hint.cost > 0 ? 
-                                            `<span class="badge bg-warning text-dark">${hint.cost} points</span>` : 
-                                            ''}
+                                <div class="hint-item">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span style="font-size:0.85rem;color:var(--text-secondary);">
+                                            <i class="bi bi-lightbulb me-1" style="color:var(--neon-yellow)"></i>Hint ${index + 1}
+                                        </span>
+                                        ${hint.cost > 0 ?
+                                            `<span class="badge bg-warning">-${hint.cost} pts</span>` : ''}
                                     </div>
-                                    <button class="btn btn-link btn-sm p-0 mt-2 text-info" 
+                                    <button class="btn btn-link btn-sm p-0 mt-1" style="color:var(--neon-cyan);font-size:0.8rem;"
                                             onclick="confirmHint('${challengeId}', '${hint._id}', ${hint.cost})">
-                                        Show Hint
+                                        <i class="bi bi-eye me-1"></i>Reveal Hint
                                     </button>
-                                    <div id="hint-${hint._id}" class="mt-2" style="display: none;"></div>
+                                    <div id="hint-${hint._id}" class="mt-2" style="display:none"></div>
                                 </div>
                             `).join('')}
                         </div>
                     </div>
                 ` : ''}
-                <div class="mb-4">
-                    <h6>Submit Flag</h6>
+                <div class="mb-2">
+                    <div class="section-header mb-2">Submit Flag</div>
                     <div id="alertContainer"></div>
                     <form onsubmit="submitFlag(event, '${challengeId}')" id="flagForm">
                         <div class="input-group">
-                            <input type="text" class="form-control" name="flag" placeholder="Enter flag" required 
-                                   id="flagInput" ${data.isSolved ? 'disabled' : ''}>
+                            <input type="text" class="form-control" name="flag"
+                                   placeholder="gfgkiit{...}" required id="flagInput"
+                                   style="font-family:'JetBrains Mono',monospace"
+                                   ${data.isSolved ? 'disabled' : ''}>
                             <button type="submit" class="btn btn-primary" id="submitButton" ${data.isSolved ? 'disabled' : ''}>
-                                ${data.isSolved ? 'Solved' : 'Submit'}
+                                ${data.isSolved ? '<i class="bi bi-check-lg me-1"></i>Solved' : '<i class="bi bi-send me-1"></i>Submit'}
                             </button>
                         </div>
                     </form>
@@ -166,54 +217,37 @@ function showChallengeDetails(challengeId) {
 }
 
 function confirmHint(challengeId, hintId, cost) {
-    const message = cost > 0 
-        ? `This hint will cost you ${cost} points. The hint will only be shown once, so make sure to copy it. Do you want to proceed?`
-        : 'This hint will only be shown once, so make sure to copy it. Do you want to proceed?';
-    
-    if (confirm(message)) {
-        getHint(challengeId, hintId);
-    }
+    const message = cost > 0
+        ? `This hint costs ${cost} points. It will only be shown once. Proceed?`
+        : 'This hint will only be shown once. Proceed?';
+    if (confirm(message)) getHint(challengeId, hintId);
 }
 
 function getHint(challengeId, hintId) {
     fetch(`/challenges/${challengeId}/hints/${hintId}`)
-        .then(response => response.json())
+        .then(r => r.json())
         .then(data => {
             if (data.error) {
                 showAlert('danger', data.error);
             } else {
-                const hintElement = document.getElementById(`hint-${hintId}`);
-                hintElement.innerHTML = `
-                    <div class="alert alert-info alert-dismissible fade show">
-                        <strong>Hint:</strong> ${data.hint}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                `;
-                hintElement.style.display = 'block';
-                
-                // Disable the show hint button after showing
-                const showHintButton = hintElement.previousElementSibling;
-                showHintButton.disabled = true;
-                showHintButton.classList.add('text-muted');
-                showHintButton.textContent = 'Hint Shown';
+                const el = document.getElementById(`hint-${hintId}`);
+                el.innerHTML = `<div class="alert alert-info" style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;">
+                    <i class="bi bi-lightbulb-fill me-2"></i>${data.hint}</div>`;
+                el.style.display = 'block';
+                const btn = el.previousElementSibling;
+                btn.disabled = true;
+                btn.innerHTML = '<i class="bi bi-check me-1"></i>Hint Shown';
             }
         })
-        .catch(error => {
-            console.error('Error:', error);
-            showAlert('danger', 'An error occurred while fetching the hint.');
-        });
+        .catch(() => showAlert('danger', 'An error occurred while fetching the hint.'));
 }
 
 function showAlert(type, message) {
-    const alertContainer = document.getElementById('alertContainer');
-    const alert = document.createElement('div');
-    alert.className = `alert alert-${type} alert-dismissible fade show`;
-    alert.innerHTML = `
-        ${message}
+    const container = document.getElementById('alertContainer');
+    container.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show" role="alert">
+        <i class="bi bi-${type === 'success' ? 'check-circle' : 'exclamation-triangle'} me-2"></i>${message}
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    `;
-    alertContainer.innerHTML = '';
-    alertContainer.appendChild(alert);
+    </div>`;
 }
 
 function submitFlag(event, challengeId) {
@@ -221,45 +255,30 @@ function submitFlag(event, challengeId) {
     const form = event.target;
     const flagInput = form.flag;
     const submitButton = form.querySelector('button[type="submit"]');
-
-    // Disable form while submitting
     flagInput.disabled = true;
     submitButton.disabled = true;
 
     fetch(`/challenges/${challengeId}/submit`, {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-Requested-With': 'XMLHttpRequest' // Add this to identify AJAX requests
-        },
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
         body: JSON.stringify({ flag: flagInput.value })
     })
-    .then(response => {
-        if (!response.ok) {
-            throw new Error('Network response was not ok');
-        }
-        return response.json();
-    })
+    .then(response => { if (!response.ok) throw new Error('Network error'); return response.json(); })
     .then(data => {
         if (data.success) {
             showAlert('success', data.message);
-            // Keep form disabled after successful submission
             flagInput.disabled = true;
             submitButton.disabled = true;
-            submitButton.textContent = 'Solved';
-            // Reload after a short delay
+            submitButton.innerHTML = '<i class="bi bi-check-lg me-1"></i>Solved';
             setTimeout(() => location.reload(), 1500);
         } else {
             showAlert('danger', data.message);
-            // Re-enable form for incorrect submission
             flagInput.disabled = false;
             submitButton.disabled = false;
         }
     })
-    .catch(error => {
-        console.error('Error:', error);
+    .catch(() => {
         showAlert('danger', 'An error occurred while submitting the flag.');
-        // Re-enable form on error
         flagInput.disabled = false;
         submitButton.disabled = false;
     });
@@ -267,43 +286,93 @@ function submitFlag(event, challengeId) {
 </script>
 
 <style>
-.challenge-card {
-    transition: transform 0.2s;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+/* CTF offline banner */
+.ctf-offline-banner {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    background: rgba(255,214,10,0.06);
+    border: 1px solid rgba(255,214,10,0.2);
+    border-left: 4px solid var(--neon-yellow);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    color: var(--text-primary);
 }
 
-.challenge-card:hover {
-    transform: translateY(-5px);
+.ctf-offline-icon {
+    font-size: 2rem;
+    color: var(--neon-yellow);
+    flex-shrink: 0;
 }
 
-.challenge-card.solved {
-    border-color: #198754;
+/* Challenge counter */
+.challenge-counter {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    background: rgba(0,255,136,0.06);
+    border: 1px solid rgba(0,255,136,0.15);
+    border-radius: 20px;
+    padding: 0.3rem 0.85rem;
 }
 
-.challenge-card.solved .card-title {
-    color: #198754;
+/* Category headers */
+.cat-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-subtle);
 }
 
-.modal-content {
-    background-color: #1a1a1a;
-    color: #fff;
+.cat-icon { font-size: 1.1rem; }
+
+.cat-name {
+    font-weight: 700;
+    font-size: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-primary);
 }
 
-.modal-header {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+.cat-count {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 0.15rem 0.6rem;
+    margin-left: auto;
 }
 
-.modal-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+/* Category-colored left borders on cards */
+.cat-border-web          { border-left: 3px solid var(--neon-cyan) !important; }
+.cat-border-crypto       { border-left: 3px solid var(--neon-purple) !important; }
+.cat-border-pwn          { border-left: 3px solid var(--neon-red) !important; }
+.cat-border-forensics    { border-left: 3px solid var(--neon-yellow) !important; }
+.cat-border-misc         { border-left: 3px solid var(--neon-orange) !important; }
+.cat-border-reversing    { border-left: 3px solid var(--neon-green) !important; }
+.cat-border-osint        { border-left: 3px solid #30d158 !important; }
+.cat-border-network      { border-left: 3px solid #64d2ff !important; }
+.cat-border-binary       { border-left: 3px solid var(--neon-red) !important; }
+.cat-border-steganography { border-left: 3px solid var(--neon-purple) !important; }
+
+.challenge-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    line-height: 1.35;
 }
 
-.list-group-item {
-    background-color: #2a2a2a;
-    border-color: rgba(255, 255, 255, 0.1);
-    color: #fff;
+.pts-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
-.alert {
-    margin-bottom: 1rem;
+/* Hint items */
+.hint-item {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
 }
-</style> 
+</style>
