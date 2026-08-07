@@ -1,119 +1,166 @@
-/* Dark Theme Styles */
-:root {
-    --bs-body-bg: #121212;
-    --bs-body-color: #e9ecef;
-    --bs-dark: #1a1a1a;
-    --bs-dark-rgb: 26, 26, 26;
-}
+/* ============================================================
+   Dark Theme Overrides — harmonized with design system
+   ============================================================ */
 
+/* Body & Base */
 body {
-    background-color: var(--bs-body-bg);
-    color: var(--bs-body-color);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
 }
 
-/* Card Styles */
+/* Bootstrap variable overrides */
+.bg-dark {
+    background-color: var(--bg-card) !important;
+}
+
+/* Cards */
 .card {
-    background-color: var(--bs-dark);
-    border-color: rgba(255, 255, 255, 0.1);
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+    color: var(--text-primary);
 }
 
 .card-header {
-    background-color: rgba(255, 255, 255, 0.05);
-    border-bottom-color: rgba(255, 255, 255, 0.1);
+    background: rgba(0,212,255,0.04);
+    border-bottom-color: var(--border-medium);
+    color: var(--text-primary);
 }
 
-/* Form Styles */
+/* Forms */
 .form-control {
-    background-color: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.1);
-    color: var(--bs-body-color);
+    background-color: rgba(255,255,255,0.04) !important;
+    border-color: var(--border-medium) !important;
+    color: var(--text-primary) !important;
 }
 
 .form-control:focus {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: var(--bs-body-color);
+    background-color: rgba(0,212,255,0.04) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--neon-cyan) !important;
 }
 
-/* Table Styles */
+.form-control::placeholder { color: var(--text-muted) !important; }
+
+.form-select {
+    background-color: rgba(255,255,255,0.04) !important;
+    border-color: var(--border-medium) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Tables */
 .table {
-    color: var(--bs-body-color);
+    color: var(--text-primary) !important;
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: rgba(0,212,255,0.05);
 }
 
 .table-dark {
-    background-color: var(--bs-dark);
+    background-color: transparent !important;
+    --bs-table-bg: transparent;
 }
 
-/* Dropdown Styles */
+.table-dark td,
+.table-dark th {
+    border-color: var(--border-subtle) !important;
+}
+
+/* Dropdowns */
 .dropdown-menu {
-    background-color: var(--bs-dark);
-    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(13,17,23,0.97) !important;
+    border-color: var(--glass-border) !important;
 }
 
 .dropdown-item {
-    color: var(--bs-body-color);
+    color: var(--text-secondary) !important;
 }
 
 .dropdown-item:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: var(--bs-body-color);
+    background-color: rgba(0,212,255,0.08) !important;
+    color: var(--neon-cyan) !important;
 }
 
 .dropdown-divider {
-    border-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--border-subtle) !important;
 }
 
-/* Modal Styles */
+/* Modals */
 .modal-content {
-    background-color: var(--bs-dark);
-    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(10,14,25,0.97) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text-primary) !important;
 }
 
 .modal-header {
-    border-bottom-color: rgba(255, 255, 255, 0.1);
+    border-bottom-color: var(--border-subtle) !important;
 }
 
 .modal-footer {
-    border-top-color: rgba(255, 255, 255, 0.1);
+    border-top-color: var(--border-subtle) !important;
 }
 
-/* Alert Styles */
+/* Alert dark variant */
 .alert-dark {
-    background-color: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.1);
-    color: var(--bs-body-color);
+    background: rgba(255,255,255,0.04);
+    border-left-color: var(--border-medium);
+    color: var(--text-secondary);
 }
 
-/* List Group Styles */
+/* List Groups */
 .list-group-item {
-    background-color: var(--bs-dark);
-    border-color: rgba(255, 255, 255, 0.1);
-    color: var(--bs-body-color);
+    background-color: rgba(255,255,255,0.025) !important;
+    border-color: var(--border-subtle) !important;
+    color: var(--text-primary) !important;
 }
 
-/* Badge Styles */
-.badge {
-    background-color: rgba(255, 255, 255, 0.1);
+.list-group-item:hover {
+    background-color: rgba(0,212,255,0.05) !important;
 }
 
-/* Progress Bar Styles */
+/* Badges */
+.badge { font-weight: 600; }
+
+/* Progress */
 .progress {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255,255,255,0.06);
 }
+
+/* Toasts */
+.toast {
+    background: rgba(13,17,23,0.95) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 10px;
+    backdrop-filter: blur(12px);
+}
+
+.toast-header {
+    background: transparent !important;
+    border-bottom-color: var(--border-subtle) !important;
+    color: var(--text-primary);
+}
+
+.toast-body { color: var(--text-secondary); }
 
 /* Custom Scrollbar */
-::-webkit-scrollbar {
-    width: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: var(--bs-dark);
-}
-
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
 ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 4px;
+    background: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple));
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--neon-cyan); }
+
+/* Input groups in dark */
+.input-group-text {
+    background: rgba(255,255,255,0.04) !important;
+    border-color: var(--border-medium) !important;
+    color: var(--text-secondary) !important;
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.3);
-} 
+/* Navbar toggler */
+.navbar-toggler {
+    border-color: var(--border-medium) !important;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 212, 255, 0.7)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
