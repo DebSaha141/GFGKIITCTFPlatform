@@ -1,253 +1,69 @@
-<div class="auth-wrapper">
-    <div class="auth-card">
-        <!-- Header -->
-        <div class="auth-card-header">
-            <div class="auth-icon-wrap mb-3">
-                <i class="bi bi-terminal-fill auth-icon"></i>
-            </div>
-            <div class="auth-terminal-label">ACCESS TERMINAL</div>
-            <h2 class="auth-title">Welcome Back</h2>
-            <p class="auth-subtitle">Enter your credentials to continue</p>
-        </div>
-
-        <!-- Body -->
-        <div class="auth-card-body">
-            <form action="/auth/login" method="POST" id="loginForm">
-                <div class="mb-4">
-                    <label for="email" class="form-label">Email Address</label>
-                    <div class="input-with-icon">
-                        <i class="bi bi-envelope input-icon"></i>
-                        <input type="email" class="form-control auth-input" id="email" name="email" placeholder="you@kiit.ac.in" required autocomplete="email">
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Login</h2>
+                
+                <!-- <% if (success_msg && success_msg.length > 0) { %>
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <%= success_msg %>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
-                </div>
-
-                <div class="mb-4">
-                    <label for="password" class="form-label">Password</label>
-                    <div class="input-with-icon">
-                        <i class="bi bi-lock input-icon"></i>
-                        <input type="password" class="form-control auth-input" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
-                        <button type="button" class="toggle-pass" onclick="togglePass()" tabindex="-1">
-                            <i class="bi bi-eye" id="passEyeIcon"></i>
-                        </button>
+                <% } %>
+                
+                <% if (error_msg && error_msg.length > 0) { %>
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <%= error_msg %>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
+                <% } %>
+                
+                <% if (error && error.length > 0) { %>
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <%= error %>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                <% } %>
+                 -->
+                <form action="/auth/login" method="POST" id="loginForm">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required autocomplete="email">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" required autocomplete="current-password">
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </div>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <p>Don't have an account? <a href="/auth/signup" class="text-primary">Sign up</a></p>
                 </div>
-
-                <button type="submit" class="btn btn-primary w-100 auth-submit-btn">
-                    <i class="bi bi-box-arrow-in-right me-2"></i>Login
-                </button>
-            </form>
-
-            <div class="auth-divider">
-                <span>or</span>
-            </div>
-
-            <div class="text-center">
-                <p class="auth-switch-text">
-                    Don't have an account?
-                    <a href="/auth/signup" class="auth-link">Sign up</a>
-                </p>
             </div>
         </div>
     </div>
 </div>
 
-<style>
-.auth-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: calc(100vh - 130px);
-    padding: 1.5rem 0;
-}
-
-.auth-card {
-    width: 100%;
-    max-width: 440px;
-    background: rgba(10,14,25,0.85);
-    border: 1px solid rgba(0,212,255,0.15);
-    border-radius: 16px;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0,212,255,0.06);
-    overflow: hidden;
-    animation: slideUp 0.5s ease forwards;
-}
-
-@keyframes slideUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-.auth-card-header {
-    padding: 2rem 2rem 1.5rem;
-    text-align: center;
-    background: linear-gradient(180deg, rgba(0,212,255,0.04), transparent);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-    position: relative;
-}
-
-.auth-card-header::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
-}
-
-.auth-icon-wrap {
-    width: 56px; height: 56px;
-    background: linear-gradient(135deg, rgba(0,85,255,0.2), rgba(0,212,255,0.2));
-    border: 1px solid rgba(0,212,255,0.3);
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto;
-    box-shadow: 0 0 20px rgba(0,212,255,0.15);
-}
-
-.auth-icon {
-    font-size: 1.5rem;
-    color: var(--neon-cyan);
-}
-
-.auth-terminal-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.18em;
-    color: var(--neon-green);
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-}
-
-.auth-title {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 0.3rem;
-}
-
-.auth-subtitle {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    margin-bottom: 0;
-}
-
-.auth-card-body {
-    padding: 1.75rem 2rem 2rem;
-}
-
-.input-with-icon {
-    position: relative;
-}
-
-.input-icon {
-    position: absolute;
-    left: 0.9rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    pointer-events: none;
-    transition: color 0.2s;
-    z-index: 2;
-}
-
-.auth-input {
-    padding-left: 2.5rem !important;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.875rem !important;
-}
-
-.auth-input:focus + .input-icon,
-.input-with-icon:focus-within .input-icon {
-    color: var(--neon-cyan);
-}
-
-.toggle-pass {
-    position: absolute;
-    right: 0.9rem;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    color: var(--text-muted);
-    cursor: pointer;
-    padding: 0;
-    font-size: 0.9rem;
-    transition: color 0.2s;
-    z-index: 2;
-}
-
-.toggle-pass:hover { color: var(--neon-cyan); }
-
-.auth-submit-btn {
-    height: 46px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    margin-top: 0.25rem;
-}
-
-.auth-divider {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin: 1.25rem 0;
-    color: var(--text-muted);
-    font-size: 0.75rem;
-}
-
-.auth-divider::before,
-.auth-divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border-subtle);
-}
-
-.auth-switch-text {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    margin-bottom: 0;
-}
-
-.auth-link {
-    color: var(--neon-cyan);
-    text-decoration: none;
-    font-weight: 600;
-    transition: text-shadow 0.2s;
-}
-
-.auth-link:hover {
-    text-shadow: 0 0 12px rgba(0,212,255,0.6);
-    color: var(--neon-cyan);
-}
-</style>
-
 <script>
-function togglePass() {
-    const inp = document.getElementById('password');
-    const icon = document.getElementById('passEyeIcon');
-    if (inp.type === 'password') {
-        inp.type = 'text';
-        icon.className = 'bi bi-eye-slash';
-    } else {
-        inp.type = 'password';
-        icon.className = 'bi bi-eye';
-    }
-}
-
 document.getElementById('loginForm').addEventListener('submit', function(e) {
     const email = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value.trim();
+    
     if (!email || !password) {
         e.preventDefault();
         const alertDiv = document.createElement('div');
-        alertDiv.className = 'alert alert-danger alert-dismissible fade show mb-3';
+        alertDiv.className = 'alert alert-danger alert-dismissible fade show';
         alertDiv.role = 'alert';
-        alertDiv.innerHTML = `<i class="bi bi-exclamation-triangle me-2"></i>Please fill in all fields
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>`;
+        alertDiv.innerHTML = `
+            Please fill in all fields
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        `;
         this.insertBefore(alertDiv, this.firstChild);
     }
 });
-</script>
+</script> 

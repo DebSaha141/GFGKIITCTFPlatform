@@ -1,245 +1,132 @@
-<div class="container py-4 fade-in">
-
-    <!-- Header -->
-    <div class="d-flex align-items-center justify-content-between mb-4">
-        <div>
-            <div class="section-header"><i class="bi bi-trophy me-1"></i> Rankings</div>
-            <h1 class="h3 mb-0 fw-bold">Leaderboard</h1>
-        </div>
-        <div class="leaderboard-meta">
-            <i class="bi bi-people me-1"></i>
-            <%= users ? users.length : 0 %> competitors
-        </div>
-    </div>
-
-    <!-- Top 3 Podium (if >= 3 users) -->
-    <% if (users && users.length >= 3) { %>
-    <div class="podium-row mb-4">
-        <!-- 2nd Place -->
-        <div class="podium-card podium-silver">
-            <div class="podium-rank-badge">2</div>
-            <div class="avatar-circle-small podium-avatar">
-                <span class="initials-small"><%= users[1].username.charAt(0).toUpperCase() %></span>
-            </div>
-            <div class="podium-name"><%= users[1].username %></div>
-            <div class="podium-points"><%= users[1].points %> <span>pts</span></div>
-            <div class="podium-bar pb-silver"></div>
-        </div>
-        <!-- 1st Place -->
-        <div class="podium-card podium-gold podium-first">
-            <div class="podium-crown"><i class="bi bi-star-fill"></i></div>
-            <div class="podium-rank-badge">1</div>
-            <div class="avatar-circle-small podium-avatar">
-                <span class="initials-small"><%= users[0].username.charAt(0).toUpperCase() %></span>
-            </div>
-            <div class="podium-name"><%= users[0].username %></div>
-            <div class="podium-points"><%= users[0].points %> <span>pts</span></div>
-            <div class="podium-bar pb-gold"></div>
-        </div>
-        <!-- 3rd Place -->
-        <div class="podium-card podium-bronze">
-            <div class="podium-rank-badge">3</div>
-            <div class="avatar-circle-small podium-avatar">
-                <span class="initials-small"><%= users[2].username.charAt(0).toUpperCase() %></span>
-            </div>
-            <div class="podium-name"><%= users[2].username %></div>
-            <div class="podium-points"><%= users[2].points %> <span>pts</span></div>
-            <div class="podium-bar pb-bronze"></div>
-        </div>
-    </div>
-    <% } %>
-
-    <!-- Full Table -->
-    <div class="card">
-        <div class="card-header d-flex align-items-center justify-content-between">
-            <h6 class="mb-0"><i class="bi bi-list-ol me-2"></i>Full Rankings</h6>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--text-muted);">SORTED BY POINTS</span>
-        </div>
-        <div class="card-body p-0">
-            <% if (users && users.length > 0) { %>
-                <div class="table-responsive">
-                    <table class="table table-dark table-hover mb-0">
-                        <thead>
-                            <tr>
-                                <th class="text-center" style="width:70px">Rank</th>
-                                <th>Competitor</th>
-                                <th class="text-center">Points</th>
-                                <th class="text-center">Solved</th>
-                                <th class="text-center d-none d-md-table-cell">Last Solve</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <% users.forEach((u, index) => { %>
-                                <tr class="lb-row <%= index === 0 ? 'top-1' : index === 1 ? 'top-2' : index === 2 ? 'top-3' : '' %>">
-                                    <td class="text-center">
-                                        <% if (index === 0) { %>
-                                            <span class="rank-gold"><i class="bi bi-trophy-fill"></i></span>
-                                        <% } else if (index === 1) { %>
-                                            <span class="rank-silver"><i class="bi bi-trophy-fill"></i></span>
-                                        <% } else if (index === 2) { %>
-                                            <span class="rank-bronze"><i class="bi bi-trophy-fill"></i></span>
-                                        <% } else { %>
-                                            <span class="rank-num">#<%= index + 1 %></span>
-                                        <% } %>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex align-items-center gap-2">
-                                            <div class="avatar-circle-small">
-                                                <span class="initials-small"><%= u.username.charAt(0).toUpperCase() %></span>
-                                            </div>
-                                            <span class="fw-600" style="color:var(--text-primary)"><%= u.username %></span>
-                                        </div>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="badge bg-primary lb-pts"><%= u.points %></span>
-                                    </td>
-                                    <td class="text-center">
-                                        <span class="badge bg-success lb-solved"><%= u.solvedChallenges.length %></span>
-                                    </td>
-                                    <td class="text-center d-none d-md-table-cell">
-                                        <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text-muted);">
-                                            <% if (u.solvedChallenges.length > 0) { %>
-                                                <%= new Date(u.lastSolved).toLocaleDateString('en-IN',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}) %>
-                                            <% } else { %>
-                                                —
-                                            <% } %>
-                                        </span>
-                                    </td>
-                                </tr>
-                            <% }); %>
-                        </tbody>
-                    </table>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card bg-dark border-secondary">
+                <div class="card-header bg-dark-rgb text-light d-flex justify-content-between align-items-center">
+                    <h3 class="card-title mb-0">Leaderboard</h3>
+                    <div class="text-muted">
+                        <i class="bi bi-trophy-fill me-1"></i>
+                        Top Performers
+                    </div>
                 </div>
-            <% } else { %>
-                <div class="text-center py-5" style="color:var(--text-muted);">
-                    <i class="bi bi-people" style="font-size:2.5rem;display:block;margin-bottom:0.75rem;"></i>
-                    <p class="mb-0">No competitors yet. Be the first!</p>
+                <div class="card-body">
+                    <% if (users && users.length > 0) { %>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center" style="width: 80px">Rank</th>
+                                        <th>User</th>
+                                        <th class="text-center">Points</th>
+                                        <th class="text-center">Solved</th>
+                                        <th class="text-center">Last Solve</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% users.forEach((user, index) => { %>
+                                        <tr class="<%= index < 3 ? 'top-user' : '' %>">
+                                            <td class="text-center">
+                                                <% if (index === 0) { %>
+                                                    <i class="bi bi-trophy-fill text-warning"></i>
+                                                <% } else if (index === 1) { %>
+                                                    <i class="bi bi-trophy-fill text-secondary"></i>
+                                                <% } else if (index === 2) { %>
+                                                    <i class="bi bi-trophy-fill text-danger"></i>
+                                                <% } else { %>
+                                                    <span class="text-muted">#<%= index + 1 %></span>
+                                                <% } %>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                            
+                                                    <div>
+                                                        <div class="text-light"><%= user.username %></div>
+                                                
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="badge bg-primary"><%= user.points %></span>
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="badge bg-success"><%= user.solvedChallenges.length %></span>
+                                            </td>
+                                            <td class="text-center text-muted">
+                                                <% if (user.solvedChallenges.length > 0) { %>
+                                                    <%= new Date(user.lastSolved).toLocaleString() %>
+                                                <% } else { %>
+                                                    -
+                                                <% } %>
+                                            </td>
+                                        </tr>
+                                    <% }); %>
+                                </tbody>
+                            </table>
+                        </div>
+                    <% } else { %>
+                        <p class="text-muted text-center my-4">No users found.</p>
+                    <% } %>
                 </div>
-            <% } %>
+            </div>
         </div>
     </div>
 </div>
 
 <style>
-.leaderboard-meta {
-    font-size: 0.82rem;
-    color: var(--text-secondary);
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border-subtle);
-    border-radius: 20px;
-    padding: 0.3rem 0.85rem;
+.avatar-circle-small {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(45deg, #0d6efd, #0dcaf0);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* Podium */
-.podium-row {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr 1fr;
-    gap: 1rem;
-    align-items: end;
+.initials-small {
+    font-size: 1rem;
+    color: white;
+    font-weight: bold;
 }
 
-.podium-card {
-    background: var(--glass-bg);
-    border: 1px solid var(--border-medium);
-    border-radius: 14px;
-    padding: 1.25rem 1rem 0;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.25s ease;
+.table {
+    color: #fff !important;
 }
 
-.podium-card:hover { transform: translateY(-4px); }
-
-.podium-first {
-    background: rgba(255,214,10,0.04);
-    border-color: rgba(255,214,10,0.25) !important;
-    box-shadow: 0 0 30px rgba(255,214,10,0.1);
+.table-dark {
+    background-color: #1a1a1a !important;
 }
 
-.podium-gold  { border-color: rgba(255,214,10,0.25); }
-.podium-silver { border-color: rgba(176,184,196,0.25); }
-.podium-bronze { border-color: rgba(205,127,50,0.25); }
-
-.podium-crown {
-    position: absolute;
-    top: 0.6rem;
-    right: 0.85rem;
-    color: var(--neon-yellow);
-    font-size: 1.1rem;
-    opacity: 0.7;
-    animation: float 3s ease-in-out infinite;
+.table-dark td, .table-dark th {
+    border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
+.badge {
+    font-weight: 500;
+    padding: 0.5em 0.75em;
 }
 
-.podium-rank-badge {
-    position: absolute;
-    top: 0.6rem; left: 0.85rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: 800;
-    font-size: 0.7rem;
-    opacity: 0.5;
+.card {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.podium-avatar { margin: 0 auto 0.6rem; }
-
-.podium-name {
-    font-weight: 700;
-    font-size: 0.9rem;
-    color: var(--text-primary);
-    margin-bottom: 0.2rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.card-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.podium-points {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1.15rem;
-    font-weight: 800;
-    margin-bottom: 1rem;
+.table-hover tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
 }
 
-.podium-gold   .podium-points { color: var(--neon-yellow); }
-.podium-silver .podium-points { color: #b0b8c4; }
-.podium-bronze .podium-points { color: #cd7f32; }
-
-.podium-points span { font-size: 0.7rem; opacity: 0.6; }
-
-.podium-bar { height: 8px; border-radius: 4px 4px 0 0; }
-.pb-gold   { background: linear-gradient(90deg, var(--neon-yellow), #ffb700); height: 12px; }
-.pb-silver { background: linear-gradient(90deg, #b0b8c4, #d0d8e4); height: 8px; }
-.pb-bronze { background: linear-gradient(90deg, #cd7f32, #e8a050); height: 6px; }
-
-/* Table rows */
-.lb-row {
-    transition: background 0.2s;
-    border-left: 3px solid transparent !important;
+.top-user {
+    background-color: rgba(255, 255, 255, 0.02) !important;
 }
 
-.lb-row:hover { border-left-color: var(--neon-cyan) !important; }
-.top-1:hover  { border-left-color: var(--neon-yellow) !important; }
-.top-2:hover  { border-left-color: #b0b8c4 !important; }
-.top-3:hover  { border-left-color: #cd7f32 !important; }
-
-.rank-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--text-muted);
+.top-user:hover {
+    background-color: rgba(255, 255, 255, 0.07) !important;
 }
 
-.lb-pts, .lb-solved {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
+.bi-trophy-fill {
+    font-size: 1.2rem;
 }
-
-@media (max-width: 576px) {
-    .podium-row { grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
-    .podium-name { font-size: 0.75rem; }
-    .podium-points { font-size: 0.9rem; }
-}
-</style>
+</style> 

@@ -1,331 +1,75 @@
-<div class="auth-wrapper">
-    <div class="auth-card">
-        <!-- Header -->
-        <div class="auth-card-header">
-            <div class="auth-icon-wrap mb-3">
-                <i class="bi bi-person-plus-fill auth-icon"></i>
-            </div>
-            <div class="auth-terminal-label">REGISTER AGENT</div>
-            <h2 class="auth-title">Create Account</h2>
-            <p class="auth-subtitle">Join the competition and start hacking</p>
-        </div>
-
-        <!-- Body -->
-        <div class="auth-card-body">
-            <form action="/auth/signup" method="POST" id="signupForm">
-                <div class="mb-3">
-                    <label for="name" class="form-label">Full Name</label>
-                    <div class="input-with-icon">
-                        <i class="bi bi-person input-icon"></i>
-                        <input type="text" class="form-control auth-input" id="name" name="name" placeholder="Your full name" required>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Sign Up</h2>
+                
+                <!-- <% if (error_msg && error_msg.length > 0) { %>
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <%= error_msg %>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
+                <% } %>
+                
+                <% if (error && error.length > 0) { %>
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <%= error %>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                <% } %> -->
+                
+                <form action="/auth/signup" method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="roll" class="form-label">Roll Number</label>
+                        <input type="text" class="form-control" id="roll" name="roll" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="confirmPassword" class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Sign Up</button>
+                    </div>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <p>Already have an account? <a href="/auth/login" class="text-primary">Login</a></p>
                 </div>
-
-                <div class="mb-3">
-                    <label for="username" class="form-label">Username</label>
-                    <div class="input-with-icon">
-                        <i class="bi bi-at input-icon"></i>
-                        <input type="text" class="form-control auth-input" id="username" name="username" placeholder="h4ck3r_name" required>
-                    </div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email Address</label>
-                    <div class="input-with-icon">
-                        <i class="bi bi-envelope input-icon"></i>
-                        <input type="email" class="form-control auth-input" id="email" name="email" placeholder="you@kiit.ac.in" required>
-                    </div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="roll" class="form-label">Roll Number</label>
-                    <div class="input-with-icon">
-                        <i class="bi bi-card-text input-icon"></i>
-                        <input type="text" class="form-control auth-input" id="roll" name="roll" placeholder="e.g. 2105XXXX" required>
-                    </div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <div class="input-with-icon">
-                        <i class="bi bi-lock input-icon"></i>
-                        <input type="password" class="form-control auth-input" id="password" name="password" placeholder="Min. 6 characters" required>
-                        <button type="button" class="toggle-pass" onclick="togglePass('password','eye1')" tabindex="-1">
-                            <i class="bi bi-eye" id="eye1"></i>
-                        </button>
-                    </div>
-                    <!-- Password strength -->
-                    <div class="strength-bar mt-2">
-                        <div class="strength-fill" id="strengthFill"></div>
-                    </div>
-                    <div class="strength-label" id="strengthLabel"></div>
-                </div>
-
-                <div class="mb-4">
-                    <label for="confirmPassword" class="form-label">Confirm Password</label>
-                    <div class="input-with-icon">
-                        <i class="bi bi-lock-fill input-icon"></i>
-                        <input type="password" class="form-control auth-input" id="confirmPassword" name="confirmPassword" placeholder="Repeat your password" required>
-                        <button type="button" class="toggle-pass" onclick="togglePass('confirmPassword','eye2')" tabindex="-1">
-                            <i class="bi bi-eye" id="eye2"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <button type="submit" class="btn btn-primary w-100 auth-submit-btn">
-                    <i class="bi bi-person-check me-2"></i>Create Account
-                </button>
-            </form>
-
-            <div class="auth-divider"><span>or</span></div>
-
-            <div class="text-center">
-                <p class="auth-switch-text">
-                    Already enlisted?
-                    <a href="/auth/login" class="auth-link">Login</a>
-                </p>
             </div>
         </div>
     </div>
 </div>
 
-<style>
-.auth-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: calc(100vh - 130px);
-    padding: 1.5rem 0;
-}
-
-.auth-card {
-    width: 100%;
-    max-width: 460px;
-    background: rgba(10,14,25,0.85);
-    border: 1px solid rgba(0,212,255,0.15);
-    border-radius: 16px;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0,212,255,0.06);
-    overflow: hidden;
-    animation: slideUp 0.5s ease forwards;
-}
-
-@keyframes slideUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-.auth-card-header {
-    padding: 2rem 2rem 1.5rem;
-    text-align: center;
-    background: linear-gradient(180deg, rgba(0,212,255,0.04), transparent);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-    position: relative;
-}
-
-.auth-card-header::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
-}
-
-.auth-icon-wrap {
-    width: 56px; height: 56px;
-    background: linear-gradient(135deg, rgba(191,90,242,0.2), rgba(0,212,255,0.15));
-    border: 1px solid rgba(191,90,242,0.3);
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto;
-    box-shadow: 0 0 20px rgba(191,90,242,0.15);
-}
-
-.auth-icon { font-size: 1.5rem; color: var(--neon-purple); }
-
-.auth-terminal-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.18em;
-    color: var(--neon-purple);
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-}
-
-.auth-title {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 0.3rem;
-}
-
-.auth-subtitle {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    margin-bottom: 0;
-}
-
-.auth-card-body { padding: 1.5rem 2rem 2rem; }
-
-.input-with-icon { position: relative; }
-
-.input-icon {
-    position: absolute;
-    left: 0.9rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    pointer-events: none;
-    z-index: 2;
-    transition: color 0.2s;
-}
-
-.input-with-icon:focus-within .input-icon { color: var(--neon-cyan); }
-
-.auth-input {
-    padding-left: 2.5rem !important;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.875rem !important;
-}
-
-.toggle-pass {
-    position: absolute;
-    right: 0.9rem;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    color: var(--text-muted);
-    cursor: pointer;
-    padding: 0;
-    font-size: 0.9rem;
-    z-index: 2;
-    transition: color 0.2s;
-}
-
-.toggle-pass:hover { color: var(--neon-cyan); }
-
-/* Password strength */
-.strength-bar {
-    height: 3px;
-    background: var(--border-subtle);
-    border-radius: 3px;
-    overflow: hidden;
-}
-
-.strength-fill {
-    height: 100%;
-    width: 0;
-    border-radius: 3px;
-    transition: width 0.4s ease, background 0.4s ease;
-}
-
-.strength-label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    margin-top: 0.25rem;
-    min-height: 1rem;
-}
-
-.auth-submit-btn {
-    height: 46px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-}
-
-.auth-divider {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin: 1.25rem 0;
-    color: var(--text-muted);
-    font-size: 0.75rem;
-}
-
-.auth-divider::before,
-.auth-divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border-subtle);
-}
-
-.auth-switch-text {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    margin-bottom: 0;
-}
-
-.auth-link {
-    color: var(--neon-cyan);
-    text-decoration: none;
-    font-weight: 600;
-    transition: text-shadow 0.2s;
-}
-
-.auth-link:hover {
-    text-shadow: 0 0 12px rgba(0,212,255,0.6);
-    color: var(--neon-cyan);
-}
-</style>
-
 <script>
-function togglePass(inputId, iconId) {
-    const inp = document.getElementById(inputId);
-    const icon = document.getElementById(iconId);
-    if (inp.type === 'password') {
-        inp.type = 'text';
-        icon.className = 'bi bi-eye-slash';
-    } else {
-        inp.type = 'password';
-        icon.className = 'bi bi-eye';
-    }
-}
-
-// Password strength meter
-document.getElementById('password').addEventListener('input', function() {
-    const val = this.value;
-    const fill = document.getElementById('strengthFill');
-    const label = document.getElementById('strengthLabel');
-    let score = 0;
-    if (val.length >= 6)  score++;
-    if (val.length >= 10) score++;
-    if (/[A-Z]/.test(val)) score++;
-    if (/[0-9]/.test(val)) score++;
-    if (/[^A-Za-z0-9]/.test(val)) score++;
-
-    const configs = [
-        { label: '', color: '', width: '0%' },
-        { label: 'Too Short', color: '#ff3b30', width: '20%' },
-        { label: 'Weak', color: '#ff9500', width: '40%' },
-        { label: 'Fair', color: '#ffd60a', width: '60%' },
-        { label: 'Good', color: '#30d158', width: '80%' },
-        { label: 'Strong', color: '#00ff88', width: '100%' },
-    ];
-    const cfg = configs[score] || configs[0];
-    fill.style.width = cfg.width;
-    fill.style.background = cfg.color;
-    label.textContent = cfg.label;
-    label.style.color = cfg.color;
-});
-
-// Form validation
-document.getElementById('signupForm').addEventListener('submit', function(e) {
+document.querySelector('form').addEventListener('submit', function(e) {
     const password = document.getElementById('password').value;
     const confirmPassword = document.getElementById('confirmPassword').value;
+    
     if (password !== confirmPassword) {
         e.preventDefault();
-        const alertDiv = document.createElement('div');
-        alertDiv.className = 'alert alert-danger alert-dismissible fade show mb-3';
-        alertDiv.role = 'alert';
-        alertDiv.innerHTML = `<i class="bi bi-exclamation-triangle me-2"></i>Passwords do not match!
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>`;
-        this.insertBefore(alertDiv, this.firstChild);
+        alert('Passwords do not match!');
     }
 });
-</script>
+</script> 

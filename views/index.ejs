@@ -1,264 +1,51 @@
 <!-- Background Video -->
 <video autoplay muted loop id="bgVideo" playsinline>
     <source src="https://res.cloudinary.com/dzabseimd/video/upload/v1746565813/153079-804706258_medium_1_hqf9bs.mp4" type="video/mp4">
+    Your browser does not support the video tag.
 </video>
 
-<!-- Dark overlay with grid texture -->
-<div id="heroOverlay"></div>
+<!-- Main Content -->
+<div class="container position-relative z-2">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center text-white">
+            <h1 class="display-4 mb-4">Welcome to GFGKIIT CTF</h1>
+            <p class="lead mb-5">Join us for an exciting Capture The Flag competition!</p>
 
-<!-- Hero Content -->
-<div class="hero-content">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-8 col-md-10 text-center">
-
-                <!-- Terminal-style label -->
-                <div class="hero-label mb-3" data-aos="fade-down">
-                    <span class="terminal-prefix">~/gfgkiit/ctf</span>
-                    <span class="hero-label-dot"></span>
+            <% if (!user) { %>
+                <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                    <a href="/auth/login" class="btn btn-primary btn-lg px-4 gap-3">Login</a>
+                    <a href="/auth/signup" class="btn btn-outline-light btn-lg px-4">Sign Up</a>
                 </div>
-
-                <!-- Glitch Title -->
-                <h1 class="hero-title glitch-text mb-4" data-text="GFGKIIT CTF">
-                    GFGKIIT CTF
-                </h1>
-
-                <!-- Subtitle with cursor -->
-                <p class="hero-subtitle mb-2">
-                    Capture The Flag
-                </p>
-                <p class="hero-subtitle mb-2">
-                    GFG KIIT Student Chapter Cybersecurity Recruitment Program
-                </p>
-                <p class="hero-tagline mb-5">
-                    <span id="typedText"></span><span class="cursor-blink">█</span>
-                </p>
-
-                <!-- CTA Buttons -->
-                <% if (!user) { %>
-                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
-                        <a href="/auth/login" class="btn btn-primary btn-lg px-5" id="hero-login-btn">
-                            <i class="bi bi-terminal me-2"></i>Login
-                        </a>
-                        <a href="/auth/signup" class="btn hero-outline-btn btn-lg px-5" id="hero-signup-btn">
-                            <i class="bi bi-person-plus me-2"></i>Register
-                        </a>
-                    </div>
-                <% } else { %>
-                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
-                        <a href="/dashboard" class="btn btn-primary btn-lg px-5">
-                            <i class="bi bi-grid me-2"></i>Go to Dashboard
-                        </a>
-                        <a href="/challenges" class="btn hero-outline-btn btn-lg px-5">
-                            <i class="bi bi-shield-lock me-2"></i>View Challenges
-                        </a>
-                    </div>
-                <% } %>
-            </div>
+            <% } else { %>
+                <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                    <a href="/dashboard" class="btn btn-primary btn-lg px-4 gap-3">Go to Dashboard</a>
+                </div>
+            <% } %>
         </div>
     </div>
 </div>
 
+<!-- CSS for Background Video -->
 <style>
-/* ── Hero Layout ── */
-#bgVideo {
+    #bgVideo {
     position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
-    z-index: -2;
-    filter: brightness(0.3) saturate(0.6);
-}
-
-#heroOverlay {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     z-index: -1;
-    background:
-        radial-gradient(ellipse at 20% 50%, rgba(0,85,255,0.12) 0%, transparent 60%),
-        radial-gradient(ellipse at 80% 20%, rgba(0,212,255,0.1)  0%, transparent 60%),
-        radial-gradient(ellipse at 60% 80%, rgba(191,90,242,0.08) 0%, transparent 60%),
-        linear-gradient(to bottom, rgba(5,7,15,0.4) 0%, rgba(5,7,15,0.7) 100%);
+    object-fit: cover;
 }
 
-body { color: white; background-color: #05070f; overflow-x: hidden; }
 
-/* ── Hero Content ── */
-.hero-content {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    min-height: calc(100vh - 70px);
-    padding: 2rem 0;
-}
-
-/* ── Terminal Label ── */
-.hero-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
-    color: var(--neon-green);
-    letter-spacing: 0.1em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    opacity: 0.9;
-    animation: fadeIn 0.8s ease forwards;
-}
-
-.hero-label-dot {
-    width: 7px; height: 7px;
-    background: var(--neon-green);
-    border-radius: 50%;
-    animation: pulse-dot 1.5s ease-in-out infinite;
-    box-shadow: 0 0 8px var(--neon-green);
-}
-
-@keyframes pulse-dot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.7); }
-}
-
-/* ── Hero Title ── */
-.hero-title {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: clamp(2.5rem, 8vw, 5rem);
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: #fff;
-    text-shadow: 0 0 30px rgba(0,212,255,0.3), 0 0 80px rgba(0,212,255,0.1);
-    line-height: 1;
-    animation: heroTitleIn 1s ease 0.2s both;
-}
-
-@keyframes heroTitleIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ── Subtitle ── */
-.hero-subtitle {
-    font-size: clamp(0.9rem, 2vw, 1.1rem);
-    color: rgba(255,255,255,0.6);
-    font-weight: 400;
-    letter-spacing: 0.03em;
-    animation: fadeIn 1s ease 0.5s both;
-}
-
-.hero-tagline {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.9rem;
-    color: var(--neon-cyan);
-    opacity: 0.85;
-    animation: fadeIn 1s ease 0.7s both;
-    min-height: 1.5rem;
-}
-
-.cursor-blink {
-    animation: blink 1s step-end infinite;
-    opacity: 1;
-}
-
-@keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-}
-
-/* ── Buttons ── */
-.hero-outline-btn {
-    background: transparent;
-    border: 1px solid rgba(0,212,255,0.4);
-    color: var(--neon-cyan);
-    transition: all 0.3s ease;
-}
-
-.hero-outline-btn:hover {
-    background: rgba(0,212,255,0.08);
-    border-color: var(--neon-cyan);
-    color: var(--neon-cyan);
-    box-shadow: 0 0 25px rgba(0,212,255,0.3);
-    transform: translateY(-2px);
-}
-
-#hero-login-btn, #hero-signup-btn {
-    animation: fadeIn 1s ease 0.9s both;
-}
-
-/* ── Stats Row ── */
-.hero-stats {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    animation: fadeIn 1s ease 1.1s both;
-}
-
-.hero-stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.4rem;
-}
-
-.hero-stat-icon {
-    font-size: 1.5rem;
-    color: var(--neon-cyan);
-    opacity: 0.7;
-}
-
-.hero-stat-label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.4);
-}
-
-.hero-stat-divider {
-    width: 1px;
-    height: 30px;
-    background: rgba(255,255,255,0.1);
-}
-
-@media (max-width: 576px) {
-    .hero-title { font-size: 2.2rem; }
-    .hero-stats { gap: 1.2rem; }
-    .glitch-text::before, .glitch-text::after { display: none; }
-}
-</style>
-
-<script>
-// Typing animation
-const phrases = [
-    'Hack the planet. Solve the challenges.',
-    'Web · Crypto · Pwn · Forensics · Misc',
-    'Can you find the flag?'
-];
-let phraseIdx = 0, charIdx = 0, deleting = false;
-const typedEl = document.getElementById('typedText');
-
-function type() {
-    if (!typedEl) return;
-    const phrase = phrases[phraseIdx];
-    if (!deleting) {
-        typedEl.textContent = phrase.substring(0, charIdx + 1);
-        charIdx++;
-        if (charIdx === phrase.length) {
-            deleting = true;
-            setTimeout(type, 1800);
-            return;
-        }
-    } else {
-        typedEl.textContent = phrase.substring(0, charIdx - 1);
-        charIdx--;
-        if (charIdx === 0) {
-            deleting = false;
-            phraseIdx = (phraseIdx + 1) % phrases.length;
-        }
+    .z-2 {
+        position: relative;
+        z-index: 2;
     }
-    setTimeout(type, deleting ? 40 : 70);
-}
-type();
-</script>
+
+    body {
+        color: white;
+        background-color: black;
+        overflow-x: hidden;
+    }
+</style>
